@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 245 243 239; --surface: 252 251 249; --sunken: 238 235 229; --line: 226 222 213;
+  --ink: 31 33 29; --muted: 107 109 100;
+  --primary: 47 93 70; --on-primary: 255 255 255; --primary-soft: 227 238 231;
+  --warn: 146 90 8; --warn-soft: 247 236 213;
+  --danger: 180 65 47; --on-danger: 255 255 255; --danger-soft: 248 227 222;
+  --cat-1: 47 93 70;   --cat-1-soft: 227 238 231;
+  --cat-2: 146 100 18; --cat-2-soft: 246 234 206;
+  --cat-3: 174 84 52;  --cat-3-soft: 249 228 218;
+  --cat-4: 36 107 103; --cat-4-soft: 218 238 236;
+  --cat-5: 82 98 112;  --cat-5-soft: 226 231 235;
+  --cat-6: 125 95 70;  --cat-6-soft: 238 230 222;
+  --primary-deep: 30 66 48; --shadow: 31 33 29;
+  color-scheme: light;
+}
+.dark {
+  --bg: 21 23 20; --surface: 28 31 27; --sunken: 35 38 33; --line: 47 51 44;
+  --ink: 236 234 228; --muted: 154 156 146;
+  --primary: 111 176 138; --on-primary: 16 28 21; --primary-soft: 31 48 39;
+  --warn: 226 168 75; --warn-soft: 52 42 24;
+  --danger: 226 120 102; --on-danger: 40 14 10; --danger-soft: 56 32 28;
+  --cat-1: 111 176 138; --cat-1-soft: 31 48 39;
+  --cat-2: 224 176 88;  --cat-2-soft: 52 42 22;
+  --cat-3: 226 140 108; --cat-3-soft: 58 36 28;
+  --cat-4: 94 182 176;  --cat-4-soft: 24 48 47;
+  --cat-5: 152 170 186; --cat-5-soft: 34 40 46;
+  --cat-6: 196 164 134; --cat-6-soft: 48 40 33;
+  --primary-deep: 78 142 106; --shadow: 0 0 0;
+  color-scheme: dark;
+}
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-bg text-ink antialiased;
+    background-image: radial-gradient(60rem 28rem at 85% -8%, rgb(var(--primary) / 0.07), transparent 70%);
+    background-attachment: fixed;
+  }
+  ::selection { background: rgb(var(--primary) / 0.22); }
+  :focus-visible { outline: 2px solid rgb(var(--primary)); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+}
+
+@layer components {
+  /* Shimmering placeholder used for loading skeletons and images that are still loading. */
+  .skeleton { @apply relative overflow-hidden bg-sunken; }
+  .skeleton::after {
+    content: ''; position: absolute; inset: 0; transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgb(var(--surface) / 0.65), transparent);
+    animation: shimmer 1.4s infinite;
+  }
+  .glass { @apply bg-surface/80 backdrop-blur-xl; }
+}
