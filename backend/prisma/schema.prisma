@@ -12,17 +12,17 @@ model User {
   email        String   @unique
   name         String
   passwordHash String
-  avatarUrl    String?
   createdAt    DateTime @default(now())
+  avatarUrl    String?
 }
 
 model Category {
   id          Int       @id @default(autoincrement())
   name        String    @unique
   description String?
-  products    Product[]
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
+  products    Product[]
 }
 
 model Product {
@@ -33,9 +33,9 @@ model Product {
   stock       Int      @default(0)
   imageUrl    String?
   categoryId  Int
-  category    Category @relation(fields: [categoryId], references: [id], onDelete: Restrict, onUpdate: Cascade)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+  category    Category @relation(fields: [categoryId], references: [id])
 
   @@index([categoryId])
 }
